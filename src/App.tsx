@@ -1232,19 +1232,27 @@ export default function App() {
   // -- Intro: premise, rules of the world, and the data disclaimer. --
   if (phase === "intro") {
     return (
-      <DeskScene><div className="min-h-screen text-amber-100 p-6">
+      <DeskScene><div className="min-h-screen text-amber-100 p-4 sm:p-6 md:p-8 fade-in">
         <div className="mx-auto max-w-3xl">
           {/* Government of Karnataka official letterhead */}
-          <div className="mt-6">
+          <div className="mt-8 paper-enter">
             <GovtMasthead subtitle="Finance Department — Budget Wing" />
-            <div className="paper-texture rounded-b-lg p-6 -mt-1">
+            <div className="paper-texture rounded-b-md p-8 -mt-1">
               <div className="text-center">
-                <KarnatakaFlag className="mb-4" />
-                <h1 className="text-3xl font-serif font-bold text-amber-900 tracking-tight">Five Budgets: Karnataka</h1>
-                <p className="mt-2 text-amber-800/70 font-serif italic">A fiscal role-playing game built on real RBI, CAG and budget data</p>
+                <KarnatakaFlag className="mb-5 max-w-xs mx-auto" />
+                <h1 className="doc-title text-4xl md:text-5xl">Five Budgets: Karnataka</h1>
+                <p className="mt-1 text-lg text-amber-900/70 font-serif">ಕರ್ನಾಟಕ — the land of the Kannada people</p>
+                <p className="mt-3 text-amber-800/80 font-serif italic max-w-lg mx-auto leading-relaxed">
+                  A fiscal role-playing game built on real RBI, CAG and budget data.
+                  Sit at the Finance Minister's desk in Vidhana Soudha and sign five budgets
+                  that will shape the state until 2028.
+                </p>
               </div>
-              <div className="mt-6 flex justify-center">
-                <Nameplate name="Finance Minister" designation="Government of Karnataka" />
+              <div className="mt-8 flex justify-center">
+                <Nameplate name="Finance Minister" designation="Government of Karnataka · Vidhana Soudha" />
+              </div>
+              <div className="mt-6 flex justify-center gap-4 text-amber-900/50 text-lg" aria-hidden>
+                <span>🖋️</span><span>📜</span><span>🏛️</span><span>☕</span><span>📞</span>
               </div>
             </div>
           </div>
@@ -1330,21 +1338,26 @@ export default function App() {
   if (phase === "ledger") {
     const prev = results[results.length - 1]; // carry-over from the previous reckoning
     return (
-      <DeskScene><div className="min-h-screen text-amber-100 p-6">
+      <DeskScene><div className="min-h-screen text-amber-100 p-4 sm:p-6 md:p-8 fade-in">
         <div className="mx-auto max-w-4xl">
           {/* Government letterhead for the briefing */}
-          <div className="mb-6">
+          <div className="mb-8 paper-enter">
             <GovtMasthead subtitle={`Budget ${turn + 1} of 5 — Finance Department`} />
-            <div className="paper-texture rounded-b-lg p-5 -mt-1">
-              <div className="flex items-center justify-between">
+            <div className="paper-texture rounded-b-md p-6 -mt-1">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm text-red-800 font-serif font-bold uppercase tracking-wider">Annual Budget Briefing</div>
-                  <h1 className="text-2xl font-serif font-bold text-amber-900">FY {cfg.fy} — {cfg.tagline}</h1>
+                  <div className="label-caps mb-1">Annual Budget Briefing · File {turn + 1}/5</div>
+                  <h1 className="doc-title text-3xl">FY {cfg.fy} — {cfg.tagline}</h1>
                 </div>
                 <div className="flex flex-col items-end gap-3">
                   <EraBadge era={cfg.era} />
                   <Dots turn={turn} />
                 </div>
+              </div>
+              <div className="perf-divider" />
+              <div className="flex items-center justify-between text-[11px] text-amber-900/60 font-serif">
+                <span>Vidhana Soudha, Bengaluru</span>
+                <span className="file-number">Diary No: FD/{cfg.fy}</span>
               </div>
             </div>
           </div>
@@ -1487,19 +1500,22 @@ export default function App() {
   if (phase === "allocate") {
     const draftAdvice = analystDrafting(turn, world, cfg, borrowing, allocs, pool, revMods, leverExtraNow);
     return (
-      <DeskScene><div className="min-h-screen text-amber-100 p-6">
+      <DeskScene><div className="min-h-screen text-amber-100 p-4 sm:p-6 md:p-8 fade-in">
         <div className="mx-auto max-w-4xl">
-          {/* Drafting table header with file reference */}
-          <div className="mb-6">
+          {/* Drafting table — ledger paper header */}
+          <div className="mb-8 paper-enter">
             <div className="flex gap-1 mb-0">
               <FileFolderTab label={`DRAFT BUDGET — FY ${cfg.fy}`} active={true} />
+              <FileFolderTab label="ANNEXURES" color="green" />
             </div>
-            <div className="paper-texture rounded-tr-lg rounded-br-lg rounded-bl-lg p-5">
-              <div className="flex items-center justify-between">
+            <div className="ledger-paper rounded-tr-md rounded-br-md rounded-bl-md p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <div className="text-sm text-red-800 font-serif font-bold uppercase tracking-wider">The Drafting Table</div>
-                  <h1 className="text-2xl font-serif font-bold text-amber-900">Allocate {fmt(pool)}</h1>
-                  <div className="text-sm text-amber-800/70 font-serif">{fmt(discretionary)} free revenue + {fmt(borrowing)} borrowing{leverText}</div>
+                  <div className="label-caps mb-1">The Drafting Table · Demands for Grants</div>
+                  <h1 className="doc-title text-3xl">Allocate {fmt(pool)}</h1>
+                  <div className="text-sm text-amber-800/70 font-serif mt-1 typewriter">
+                    {fmt(discretionary)} free revenue + {fmt(borrowing)} borrowing{leverText}
+                  </div>
                 </div>
                 <div className="flex flex-col items-end gap-3">
                   <EraBadge era={cfg.era} />
@@ -1643,23 +1659,41 @@ export default function App() {
   if (phase === "results" && last) {
     const isHistorical = last.era === "historical";
     return (
-      <DeskScene><div className="min-h-screen text-amber-100 p-6">
+      <DeskScene><div className="min-h-screen text-amber-100 p-4 sm:p-6 md:p-8 fade-in">
         <div className="mx-auto max-w-4xl">
-          {/* Reckoning as an official outcome document */}
-          <div className="paper-texture rounded-sm p-5 mb-6 relative">
+          {/* Reckoning as an official outcome document with stamp animation */}
+          <div className="paper-texture rounded-sm p-6 mb-8 relative paper-enter">
             <div className="paper-clip" />
-            <div className="flex items-center justify-between mb-3 pb-2 border-b border-amber-900/20">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-red-800 font-serif font-bold">Budget Outcome — Official Record</div>
-              <div className="file-number">FY {last.fy} / RECKONING</div>
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-amber-900/25">
+              <div className="label-caps">Budget Outcome — Official Record</div>
+              <div className="flex gap-2">
+                <span className="file-number">FY {last.fy} / RECKONING</span>
+                <span className="confidential-stamp">For Minister's Eyes</span>
+              </div>
             </div>
-            <h1 className="text-2xl font-serif font-bold text-amber-900">FY {last.fy}: The Reckoning</h1>
-            <div className="mt-2 text-sm text-red-800 font-serif font-bold">🎲 {last.event.title}</div>
-            <p className="mt-2 text-sm text-amber-900 font-serif leading-relaxed">{last.event.body}</p>
-            <div className="mt-4 pt-2 border-t border-amber-900/20 flex justify-between items-center">
-              <span className="text-[10px] text-amber-900/50 font-serif uppercase tracking-wider">
-                Finance Department • Government of Karnataka
-              </span>
-              <RubberStamp text={last.goldenRule ? "Golden Rule Held" : "Rule Broken"} type={last.goldenRule ? "approved" : "rejected"} size="md" />
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex-1 min-w-[200px]">
+                <h1 className="doc-title text-3xl">FY {last.fy}: The Reckoning</h1>
+                <div className="mt-2 text-sm text-red-800 font-serif font-bold">🎲 {last.event.title}</div>
+                <p className="mt-2 text-sm text-amber-900 font-serif leading-relaxed max-w-2xl">{last.event.body}</p>
+              </div>
+              <RubberStamp
+                text={last.goldenRule ? "Golden Rule Held" : "Rule Broken"}
+                type={last.goldenRule ? "approved" : "rejected"}
+                size="lg"
+                animate={true}
+              />
+            </div>
+            <div className="mt-5 pt-3 border-t border-amber-900/25 flex justify-between items-end">
+              <div>
+                <span className="text-[9px] text-amber-900/50 font-serif uppercase tracking-[0.2em]">
+                  Finance Department · Government of Karnataka
+                </span>
+                <div className="karnataka-accent-bar w-32 mt-1" />
+              </div>
+              <div className="official-seal w-12 h-12 text-[7px]">
+                <span className="relative z-10">Govt<br/>Karnataka</span>
+              </div>
             </div>
           </div>
 
@@ -1766,14 +1800,27 @@ export default function App() {
     const gsdpData = results.map((r, i) => ({ fy: TURNS[i].fy.replace("20", ""), gsdp: +(r.gsdp / 100000).toFixed(2) }));
 
     return (
-      <DeskScene><div className="min-h-screen text-amber-100 p-6">
+      <DeskScene><div className="min-h-screen text-amber-100 p-4 sm:p-6 md:p-8 fade-in">
         <div className="mx-auto max-w-4xl">
           {/* Final scorecard as an official report */}
-          <div className="mb-6">
-            <GovtMasthead subtitle="Final Report — Five Year Plan Outcomes" />
-            <div className="paper-texture rounded-b-lg p-5 -mt-1">
-              <h1 className="text-2xl font-serif font-bold text-amber-900">Your Karnataka, 2028</h1>
-              <p className="mt-1 text-amber-800/70 font-serif italic">Five budgets played. Here's the state you built — against the one that actually happened.</p>
+          <div className="mb-8 paper-enter">
+            <GovtMasthead subtitle="Final Report — Five Year Plan Outcomes · 2023–2028" />
+            <div className="paper-texture rounded-b-md p-6 -mt-1">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <div className="label-caps mb-1">Valedictory Assessment</div>
+                  <h1 className="doc-title text-3xl">Your Karnataka, 2028</h1>
+                  <p className="mt-2 text-amber-800/70 font-serif italic max-w-xl">
+                    Five budgets played. Here is the state you built — measured against the one that actually happened.
+                  </p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <WaxSeal color="gold" />
+                  <div className="text-[9px] text-amber-900/50 font-serif uppercase tracking-[0.2em] text-right">
+                    Sd/-<br/>Finance Minister
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 

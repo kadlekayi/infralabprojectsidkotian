@@ -1,33 +1,50 @@
 import * as React from "react";
 
 /**
- * Government of Karnataka office desk components.
- * Vidhana Soudha aesthetic: wood, paper, brass, official seals.
+ * Government of Karnataka — Vidhana Soudha chamber components.
+ * A richly detailed minister's desk: brass, teak, aged paper,
+ * rubber stamps, wax seals, and the dome of the Soudha itself.
  */
 
-/** The Government of Karnataka masthead — appears at the top of official documents */
+/* ============================================================
+   MASTHEAD — Government of Karnataka letterhead
+   ============================================================ */
+
 export const GovtMasthead = ({ subtitle }: { subtitle?: string }) => (
-  <div className="govt-masthead rounded-t-lg">
-    <div className="emblem">🏛️</div>
-    <div className="title">Government of Karnataka</div>
-    <div className="subtitle">ವidhಾನEARCH苏 raisons • Vidhana Soudha, Bengaluru</div>
+  <div className="govt-masthead rounded-t-md">
+    <div className="flex items-center justify-center gap-4">
+      {/* Gandaberunda-inspired emblem */}
+      <div className="emblem" aria-hidden>🦅</div>
+      <div>
+        <div className="title">Government of Karnataka</div>
+        <div className="title-kannada">ಕರ್ನಾಟಕ ಸರ್ಕಾರ</div>
+        <div className="subtitle">Vidhana Soudha · Bengaluru — 560 001</div>
+      </div>
+      <div className="emblem" aria-hidden>🏛️</div>
+    </div>
     {subtitle && (
-      <div className="mt-2 text-xs font-semibold text-red-800 uppercase tracking-widest border-t border-b border-amber-700/30 py-1">
+      <div className="mt-3 inline-block text-[11px] font-bold text-red-800 uppercase tracking-[0.2em] border-y border-amber-700/40 py-1 px-4">
         {subtitle}
       </div>
     )}
   </div>
 );
 
-/** A nameplate for the Finance Minister's desk */
+/* ============================================================
+   NAMEPLATE — brass plate on the desk
+   ============================================================ */
+
 export const Nameplate = ({ name, designation }: { name: string; designation: string }) => (
-  <div className="flex flex-col items-center gap-1">
-    <div className="nameplate text-sm">{name}</div>
-    <div className="text-[10px] uppercase tracking-widest text-amber-200/70 font-serif">{designation}</div>
+  <div className="flex flex-col items-center gap-1.5">
+    <div className="nameplate text-sm px-8">{name}</div>
+    <div className="text-[10px] uppercase tracking-[0.25em] text-amber-200/60 font-serif">{designation}</div>
   </div>
 );
 
-/** An official document card with letterhead styling */
+/* ============================================================
+   OFFICIAL DOCUMENT — paper with letterhead, file no, seal
+   ============================================================ */
+
 export const OfficialDoc = ({
   children,
   fileNo,
@@ -41,82 +58,110 @@ export const OfficialDoc = ({
   className?: string;
   confidential?: boolean;
 }) => (
-  <div className={`doc-card ${className}`}>
+  <div className={`paper-texture ${className}`}>
     <div className="paper-clip" />
-    <div className="flex justify-between items-start mb-4 pb-3 border-b border-amber-900/20">
-      <div>
+    <div className="flex justify-between items-start mb-4 pb-3 border-b border-amber-900/25">
+      <div className="flex items-center gap-2">
         {fileNo && <span className="file-number">File No: {fileNo}</span>}
+        <span className="file-number">Diary No: {Math.floor(Math.random() * 9000) + 1000}/FD</span>
       </div>
       <div className="flex items-center gap-3">
         {confidential && <span className="confidential-stamp">Confidential</span>}
-        {date && <span className="text-xs text-amber-900/60 font-serif">{date}</span>}
+        {date && <span className="text-[11px] text-amber-900/60 font-serif italic">{date}</span>}
       </div>
     </div>
     {children}
-    <div className="mt-4 pt-3 border-t border-amber-900/20 flex justify-between items-center">
-      <span className="text-[10px] text-amber-900/50 font-serif uppercase tracking-wider">
-        Finance Department • Government of Karnataka
-      </span>
-      <div className="official-seal w-12 h-12 text-[8px]">
-        <span className="relative z-10">Govt<br/>of<br/>Karnataka</span>
+    <div className="mt-5 pt-3 border-t border-amber-900/25 flex justify-between items-end">
+      <div>
+        <span className="text-[9px] text-amber-900/50 font-serif uppercase tracking-[0.2em]">
+          Finance Department · Government of Karnataka
+        </span>
+        <div className="karnataka-accent-bar w-32 mt-1" />
+      </div>
+      <div className="official-seal w-14 h-14 text-[8px] rotate-[-12deg]">
+        <span className="relative z-10 leading-tight">Govt of<br/>Karnataka<br/>★</span>
       </div>
     </div>
   </div>
 );
 
-/** A file folder tab for organizing sections */
+/* ============================================================
+   FILE FOLDER TAB
+   ============================================================ */
+
 export const FileFolderTab = ({
   label,
   active = false,
   onClick,
+  color = "amber",
 }: {
   label: string;
   active?: boolean;
   onClick?: () => void;
-}) => (
-  <button
-    onClick={onClick}
-    className={`file-folder text-sm font-serif transition-all ${
-      active
-        ? "bg-amber-700 text-amber-50 shadow-lg translate-y-0"
-        : "bg-amber-600/80 text-amber-100 hover:bg-amber-600 translate-y-1"
-    }`}
-  >
-    <span className="relative z-10">📁 {label}</span>
-  </button>
-);
+  color?: "amber" | "green" | "red" | "blue";
+}) => {
+  const colors = {
+    amber: active ? "bg-amber-700 text-amber-50" : "bg-amber-600/80 text-amber-100 hover:bg-amber-600",
+    green: active ? "bg-emerald-800 text-emerald-50" : "bg-emerald-700/80 text-emerald-100 hover:bg-emerald-700",
+    red: active ? "bg-red-800 text-red-50" : "bg-red-700/80 text-red-100 hover:bg-red-700",
+    blue: active ? "bg-blue-800 text-blue-50" : "bg-blue-700/80 text-blue-100 hover:bg-blue-700",
+  };
+  return (
+    <button
+      onClick={onClick}
+      className={`file-folder text-sm transition-all ${colors[color]} ${active ? "shadow-lg" : "translate-y-[3px]"}`}
+    >
+      <span className="relative z-10">📁 {label}</span>
+    </button>
+  );
+};
 
-/** A rubber stamp effect for approvals/rejections */
+/* ============================================================
+   RUBBER STAMP
+   ============================================================ */
+
 export const RubberStamp = ({
   text,
   type = "approved",
   size = "md",
+  animate = false,
 }: {
   text: string;
   type?: "approved" | "rejected" | "pending" | "noted";
   size?: "sm" | "md" | "lg";
+  animate?: boolean;
 }) => {
   const colors = {
-    approved: "border-emerald-700 text-emerald-700",
-    rejected: "border-red-800 text-red-800",
-    pending: "border-amber-700 text-amber-700",
-    noted: "border-blue-800 text-blue-800",
+    approved: "text-emerald-700",
+    rejected: "text-red-800",
+    pending: "text-amber-700",
+    noted: "text-blue-800",
+  };
+  const rotations: Record<string, string> = {
+    approved: "-8deg",
+    rejected: "7deg",
+    pending: "-3deg",
+    noted: "-5deg",
   };
   const sizes = {
-    sm: "w-16 h-16 text-[8px]",
-    md: "w-20 h-20 text-[10px]",
-    lg: "w-24 h-24 text-xs",
+    sm: "w-[4.5rem] h-[4.5rem] text-[8px]",
+    md: "w-24 h-24 text-[10px]",
+    lg: "w-28 h-28 text-xs",
   };
   return (
     <div
-      className={`stamp border-2 ${colors[type]} ${sizes[size]} rounded-full flex items-center justify-center font-bold uppercase tracking-wider ${type === "approved" ? "rotate-[-8deg]" : type === "rejected" ? "rotate-[8deg]" : "rotate-[-3deg]"}`}
+      className={`stamp ${colors[type]} ${sizes[size]} ${animate ? "stamp-slam" : ""}`}
+      style={{ ["--stamp-rot" as string]: rotations[type] }}
     >
-      <span className="text-center leading-tight">{text}</span>
+      <span className="text-center leading-tight px-1">{text}</span>
     </div>
   );
 };
 
-/** A wooden desk panel/frame for containing content */
+/* ============================================================
+   DESK PANEL — wooden frame
+   ============================================================ */
+
 export const DeskPanel = ({
   children,
   title,
@@ -128,161 +173,257 @@ export const DeskPanel = ({
 }) => (
   <div className={`desk-panel p-6 ${className}`}>
     {title && (
-      <div className="mb-4 pb-2 border-b border-amber-200/20">
+      <div className="mb-4 pb-3 border-b border-amber-200/15 flex items-center justify-between">
         <h3 className="text-amber-100 font-serif text-lg tracking-wide">{title}</h3>
+        <div className="drawer-handle" />
       </div>
     )}
     {children}
   </div>
 );
 
-/** A brass plaque for important notices */
+/* ============================================================
+   BRASS PLAQUE
+   ============================================================ */
+
 export const BrassPlaque = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <div className={`brass-plaque text-center ${className}`}>
-    {children}
-  </div>
+  <div className={`brass-plaque text-center ${className}`}>{children}</div>
 );
 
-/** Paper document with coffee stains and age marks */
+/* ============================================================
+   AGED PAPER with stains
+   ============================================================ */
+
 export const AgedPaper = ({
   children,
   className = "",
   stains = true,
+  ledger = false,
 }: {
   children: React.ReactNode;
   className?: string;
   stains?: boolean;
+  ledger?: boolean;
 }) => (
-  <div className={`paper-texture text-amber-900 rounded-sm p-6 relative ${className}`}>
+  <div className={`${ledger ? "ledger-paper" : "paper-texture"} rounded-sm p-6 relative ${className}`}>
     {stains && (
       <>
-        <div className="coffee-stain top-4 right-8" />
-        <div className="coffee-stain bottom-8 left-12 w-10 h-10" />
+        <div className="coffee-stain top-6 right-10 w-16 h-16" />
+        <div className="coffee-stain bottom-10 left-16 w-12 h-12 opacity-70" />
       </>
     )}
     <div className="relative z-10">{children}</div>
   </div>
 );
 
-/** A typewriter-style text block for official correspondence */
+/* ============================================================
+   TYPEWRITER TEXT
+   ============================================================ */
+
 export const TypewriterText = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <div className={`typewriter text-amber-900 ${className}`}>
-    {children}
-  </div>
+  <div className={`typewriter ${className}`}>{children}</div>
 );
 
-/** The Karnataka state flag accent */
+/* ============================================================
+   KARNATAKA FLAG
+   ============================================================ */
+
 export const KarnatakaFlag = ({ className = "" }: { className?: string }) => (
-  <div className={`karnataka-accent-bar rounded-full ${className}`} />
+  <div className={`karnataka-accent-bar ${className}`} />
 );
 
-/** A desk drawer with handle (decorative) */
+/* ============================================================
+   DESK DRAWER
+   ============================================================ */
+
 export const DeskDrawer = ({ label, children }: { label: string; children?: React.ReactNode }) => (
-  <div className="bg-gradient-to-b from-amber-900/40 to-amber-950/60 rounded-lg p-4 border border-amber-800/30">
+  <div className="drawer-panel p-4">
     <div className="flex items-center justify-between mb-3">
-      <span className="text-xs uppercase tracking-widest text-amber-200/70 font-serif">{label}</span>
+      <span className="text-[10px] uppercase tracking-[0.25em] text-amber-200/70 font-serif">{label}</span>
       <div className="drawer-handle" />
     </div>
     {children}
   </div>
 );
 
-/** Ink bottle decoration */
-export const InkBottle = () => (
-  <div className="relative w-8 h-12">
-    <div className="absolute bottom-0 w-8 h-8 bg-gradient-to-b from-blue-900 to-blue-950 rounded-sm border border-blue-800" />
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-5 bg-amber-900 rounded-t-sm" />
-    <div className="absolute top-2 left-1/2 -translate-x-1/2 w-1 h-3 bg-amber-950 rounded-full" />
+/* ============================================================
+   DESK ACCESSORIES — decorative items around the chamber
+   ============================================================ */
+
+/** Black bakelite telephone — the classic government office phone */
+export const Telephone = ({ className = "" }: { className?: string }) => (
+  <div className={`relative ${className}`} aria-hidden>
+    {/* Base */}
+    <div className="w-24 h-14 bg-gradient-to-b from-stone-800 to-stone-950 rounded-t-2xl rounded-b-md shadow-xl border border-stone-700 relative">
+      {/* Dial */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-stone-600 border-2 border-stone-500 shadow-inner flex items-center justify-center">
+        <div className="w-4 h-4 rounded-full bg-stone-800" />
+      </div>
+    </div>
+    {/* Handset resting on top */}
+    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-5 bg-gradient-to-b from-stone-700 to-stone-900 rounded-full shadow-lg border border-stone-600" />
   </div>
 );
 
-/** Pen holder with pens */
-export const PenHolder = () => (
-  <div className="relative w-10 h-14">
-    <div className="absolute bottom-0 left-1 w-2 h-8 bg-red-800 rounded-t-full transform -rotate-12" />
-    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-10 bg-blue-900 rounded-t-full" />
-    <div className="absolute bottom-0 right-1 w-2 h-7 bg-amber-700 rounded-t-full transform rotate-12" />
-    <div className="absolute bottom-0 w-10 h-6 bg-gradient-to-b from-amber-800 to-amber-950 rounded-sm border border-amber-700" />
-  </div>
-);
-
-/** A stack of files/papers */
-export const FileStack = ({ count = 3 }: { count?: number }) => (
-  <div className="relative">
-    {Array.from({ length: count }).map((_, i) => (
-      <div
-        key={i}
-        className="absolute paper-texture w-16 h-20 rounded-sm"
-        style={{
-          transform: `rotate(${(i - 1) * 5}deg) translate(${(i - 1) * 2}px, ${i * -2}px)`,
-          zIndex: count - i,
-        }}
-      />
-    ))}
-    <div className="relative paper-texture w-16 h-20 rounded-sm z-10 flex items-center justify-center">
-      <span className="text-[8px] text-amber-900/50 font-serif">📄</span>
+/** Newspaper — folded, on the corner of the desk */
+export const Newspaper = ({ className = "" }: { className?: string }) => (
+  <div className={`relative ${className}`} aria-hidden>
+    <div className="paper-texture w-28 h-36 rounded-sm p-2 rotate-[4deg] shadow-lg">
+      <div className="text-[7px] font-serif font-bold text-amber-900 border-b border-amber-900/30 pb-0.5 text-center">
+        Deccan Herald
+      </div>
+      <div className="mt-1 space-y-1">
+        <div className="h-1 bg-amber-900/20 rounded w-full" />
+        <div className="h-1 bg-amber-900/20 rounded w-5/6" />
+        <div className="h-1 bg-amber-900/20 rounded w-full" />
+        <div className="h-6 bg-amber-900/15 rounded mt-1" />
+        <div className="h-1 bg-amber-900/20 rounded w-4/6" />
+        <div className="h-1 bg-amber-900/20 rounded w-full" />
+      </div>
     </div>
   </div>
 );
 
-/** Official signature line */
-export const SignatureLine = ({ label }: { label: string }) => (
-  <div className="mt-8 pt-2 border-t border-amber-900/30 w-48">
+/** Reading spectacles */
+export const Spectacles = ({ className = "" }: { className?: string }) => (
+  <div className={`flex items-center ${className}`} aria-hidden>
+    <div className="w-9 h-7 rounded-full border-[3px] border-amber-900/70 bg-amber-100/10 shadow-md" />
+    <div className="w-5 h-[3px] bg-amber-900/70 -mx-0.5" />
+    <div className="w-9 h-7 rounded-full border-[3px] border-amber-900/70 bg-amber-100/10 shadow-md" />
+    <div className="w-6 h-[3px] bg-amber-900/70 rotate-[20deg] ml-0" />
+    <div className="w-6 h-[3px] bg-amber-900/70 rotate-[-20deg]" />
+  </div>
+);
+
+/** Ink bottle with quill */
+export const InkBottle = ({ className = "" }: { className?: string }) => (
+  <div className={`relative w-10 h-14 ${className}`} aria-hidden>
+    <div className="absolute bottom-0 w-10 h-9 bg-gradient-to-b from-blue-950 via-blue-900 to-blue-950 rounded-md border border-blue-800 shadow-lg" />
+    <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-4 h-4 bg-amber-900 rounded-t-sm" />
+    {/* Quill */}
+    <div className="absolute bottom-8 left-1/2 -translate-x-1/2 w-1 h-8 bg-amber-100 rotate-[15deg] rounded-t-full shadow" />
+    <div className="absolute bottom-10 left-[55%] w-3 h-6 bg-amber-50/80 rotate-[30deg] rounded-t-[50%] origin-bottom" />
+  </div>
+);
+
+/** Pen holder with pens and a pencil */
+export const PenHolder = ({ className = "" }: { className?: string }) => (
+  <div className={`relative w-12 h-16 ${className}`} aria-hidden>
+    <div className="absolute bottom-9 left-1 w-2 h-8 bg-red-800 rounded-t-full -rotate-12 shadow" />
+    <div className="absolute bottom-9 left-1/2 -translate-x-1/2 w-2 h-10 bg-blue-900 rounded-t-full shadow" />
+    <div className="absolute bottom-9 right-1 w-2 h-7 bg-amber-700 rounded-t-full rotate-12 shadow" />
+    <div className="absolute bottom-9 left-[30%] w-1.5 h-6 bg-yellow-500 rounded-t-full rotate-6 shadow" />
+    <div className="absolute bottom-0 w-12 h-8 bg-gradient-to-b from-amber-800 via-amber-900 to-amber-950 rounded-md border border-amber-700 shadow-xl" />
+  </div>
+);
+
+/** Stack of manila files */
+export const FileStack = ({ count = 4, className = "" }: { count?: number; className?: string }) => (
+  <div className={`relative w-20 h-24 ${className}`} aria-hidden>
+    {Array.from({ length: count }).map((_, i) => (
+      <div
+        key={i}
+        className="absolute w-20 h-6 rounded-sm shadow-md"
+        style={{
+          bottom: `${i * 5}px`,
+          transform: `rotate(${(i - count / 2) * 2.5}deg)`,
+          background: `linear-gradient(160deg, hsl(${35 + i * 4}, 45%, ${62 - i * 4}%), hsl(${32 + i * 4}, 40%, ${52 - i * 4}%))`,
+          zIndex: i,
+        }}
+      />
+    ))}
+    <div className="absolute top-0 left-2 w-8 h-2 bg-amber-100/80 rounded-t-sm shadow" />
+  </div>
+);
+
+/** Brass paperweight */
+export const Paperweight = ({ className = "" }: { className?: string }) => (
+  <div className={`relative w-14 h-10 ${className}`} aria-hidden>
+    <div className="absolute bottom-0 w-14 h-5 bg-gradient-to-b from-slate-400 to-slate-600 rounded-full shadow-lg border border-slate-500" />
+    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-8 bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 rounded-full shadow-md border border-amber-500" />
+    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 text-[9px]">🏛️</div>
+  </div>
+);
+
+/** Desk calendar showing the fiscal year */
+export const DeskCalendar = ({ month, year, className = "" }: { month: string; year: string; className?: string }) => (
+  <div className={`paper-texture rounded-sm p-2 w-24 text-center shadow-lg rotate-[-3deg] ${className}`} aria-hidden>
+    <div className="bg-red-800 text-amber-50 text-[10px] font-bold py-1 rounded-t-sm -mx-2 -mt-2 mb-1.5 font-serif uppercase tracking-wider">
+      {month}
+    </div>
+    <div className="text-3xl font-serif font-bold text-amber-900">{year}</div>
+    <div className="text-[8px] text-amber-900/60 font-serif">FY {year}–{String(parseInt(year) + 1).slice(2)}</div>
+    <div className="karnataka-accent-bar mt-1.5" />
+  </div>
+);
+
+/** Signature line */
+export const SignatureLine = ({ label, className = "" }: { label: string; className?: string }) => (
+  <div className={`mt-6 pt-1.5 border-t border-amber-900/30 w-52 ${className}`}>
     <div className="text-[10px] text-amber-900/60 font-serif italic">{label}</div>
   </div>
 );
 
-/** A wax seal decoration */
-export const WaxSeal = ({ color = "red" }: { color?: "red" | "gold" | "green" }) => {
-  const colors = {
-    red: "from-red-800 to-red-950",
-    gold: "from-amber-600 to-amber-800",
-    green: "from-emerald-700 to-emerald-900",
+/** Wax seal */
+export const WaxSeal = ({ color = "red", className = "" }: { color?: "red" | "gold" | "green"; className?: string }) => {
+  const gradients = {
+    red: "from-red-700 via-red-800 to-red-950",
+    gold: "from-amber-500 via-amber-600 to-amber-800",
+    green: "from-emerald-600 via-emerald-700 to-emerald-900",
   };
   return (
-    <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${colors[color]} shadow-lg relative`}>
-      <div className="absolute inset-1 rounded-full border border-white/20" />
-      <div className="absolute inset-2 rounded-full border border-white/10" />
-    </div>
+    <div className={`wax-seal w-11 h-11 bg-gradient-to-br ${gradients[color]} ${className}`} aria-hidden />
   );
 };
 
-/** Desk calendar page */
-export const DeskCalendar = ({ month, year }: { month: string; year: string }) => (
-  <div className="paper-texture rounded-sm p-2 w-20 text-center shadow-md">
-    <div className="bg-red-800 text-white text-[10px] font-bold py-0.5 rounded-t-sm -mx-2 -mt-2 mb-1">
-      {month}
+/* ============================================================
+   VIDHANA SOUDHA BACKDROP — dome & columns behind the desk
+   ============================================================ */
+
+export const VidhanaBackdrop = () => (
+  <div className="vidhana-backdrop" aria-hidden>
+    <div className="dome" />
+    <div className="columns">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <span key={i} style={{ height: `${180 + (i % 2) * 20}px` }} />
+      ))}
     </div>
-    <div className="text-2xl font-serif text-amber-900">{year}</div>
-    <div className="text-[8px] text-amber-900/60">FY {year}-{parseInt(year) + 1}</div>
   </div>
 );
 
-/** Paperweight */
-export const Paperweight = () => (
-  <div className="relative w-12 h-10">
-    <div className="absolute bottom-0 w-12 h-6 bg-gradient-to-b from-slate-400 to-slate-600 rounded-full shadow-lg" />
-    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-8 bg-gradient-to-br from-slate-300 to-slate-500 rounded-full shadow-inner" />
-    <div className="absolute top-2 left-1/2 -translate-x-1/2 text-[8px]">🏛️</div>
-  </div>
-);
+/* ============================================================
+   DESK SCENE — full chamber wrapper with lamp glow and accessories
+   ============================================================ */
 
-/** Complete desk scene with decorative elements */
 export const DeskScene = ({ children }: { children: React.ReactNode }) => (
   <div className="relative min-h-screen">
-    {/* Decorative desk items in corners */}
-    <div className="fixed top-4 right-4 opacity-30 pointer-events-none hidden lg:block">
-      <PenHolder />
-    </div>
-    <div className="fixed top-4 left-4 opacity-30 pointer-events-none hidden lg:block">
+    <VidhanaBackdrop />
+    {/* Warm lamp glow overlay */}
+    <div className="lamp-glow fixed top-0 left-0 w-[600px] h-[400px] pointer-events-none z-0"
+      style={{ background: "radial-gradient(ellipse at top left, rgba(255,214,140,0.10) 0%, transparent 70%)" }}
+      aria-hidden
+    />
+    {/* Desk accessories — visible on large screens */}
+    <div className="fixed top-6 left-6 z-10 hidden xl:block opacity-80 hover:opacity-100 transition-opacity" aria-hidden>
       <InkBottle />
     </div>
-    <div className="fixed bottom-4 right-4 opacity-20 pointer-events-none hidden lg:block">
-      <FileStack count={4} />
+    <div className="fixed top-6 right-6 z-10 hidden xl:flex items-end gap-5 opacity-80 hover:opacity-100 transition-opacity" aria-hidden>
+      <PenHolder />
+      <Spectacles className="mb-1 rotate-[8deg]" />
     </div>
-    <div className="fixed bottom-4 left-4 opacity-20 pointer-events-none hidden lg:block">
+    <div className="fixed bottom-8 left-6 z-10 hidden xl:block opacity-70 hover:opacity-100 transition-opacity" aria-hidden>
+      <FileStack count={5} />
+    </div>
+    <div className="fixed bottom-8 right-6 z-10 hidden xl:flex items-end gap-6 opacity-70 hover:opacity-100 transition-opacity" aria-hidden>
+      <Newspaper />
+      <Telephone />
+    </div>
+    <div className="fixed bottom-24 right-32 z-10 hidden xl:block opacity-70 hover:opacity-100 transition-opacity" aria-hidden>
       <Paperweight />
     </div>
-    {children}
+    <div className="fixed top-24 right-8 z-10 hidden xl:block opacity-80" aria-hidden>
+      <DeskCalendar month="March" year="2024" />
+    </div>
+    <div className="relative z-10">{children}</div>
   </div>
 );
